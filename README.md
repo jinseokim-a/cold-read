@@ -12,7 +12,9 @@ design: the utility cast-zone atlas, the brief and the PDF. Mirror (our own team
 Operator Radar and Counter Sheet are planned later stages and are not in this build.
 
 - Author: Jinseo Kim
-- Live demo: linked from the Devpost submission
+- Live demo: https://jinseokim-a.github.io/cold-read/
+- Demo video: https://youtu.be/34E7eerNDOQ
+- Devpost entry: https://devpost.com/software/cold-read-jkspcr
 - Code licence: MIT (`LICENSE`). The GRID match data is not in this repository and remains under
   the hackathon data licence; see `DATA-LICENSE.md`.
 
