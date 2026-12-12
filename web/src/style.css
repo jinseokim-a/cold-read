@@ -230,3 +230,49 @@ summary { cursor: pointer; font-size: 0.85rem; color: var(--accent); }
   main { display: block; padding: 0; }
   .brief { border: 0; }
 }
+
+/* Lead statement: the one line a coach should read first. */
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0 0 8px 0;
+  z-index: 10;
+}
+.skip:focus { left: 0; }
+
+.lead {
+  grid-column: 1 / -1;
+  border-left: 4px solid var(--accent);
+}
+.lead .kicker {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.35rem;
+}
+.lead-line {
+  font-size: 1.35rem;
+  line-height: 1.35;
+  margin: 0 0 0.6rem;
+  max-width: 68ch;
+}
+.lead-line b { font-variant-numeric: tabular-nums; }
+.lead-gates { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+.lead-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.lead-actions button { min-width: 9rem; }
+
+.fit { font-size: 0.82rem; color: var(--ink-soft); margin: 0 0 0.4rem; }
+.fit.over { color: var(--warn); }
+
+.obs {
+  border-left: 3px solid var(--warn);
+  background: var(--warn-soft);
+  color: var(--warn);
+  padding: 0.45rem 0.6rem;
+  border-radius: 0 8px 8px 0;
+}

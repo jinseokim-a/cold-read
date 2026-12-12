@@ -1,7 +1,7 @@
 {
  "method_version": "coldread-method-0.2.0",
  "data_version": "coldread-data-0.1.0",
- "generated_at": "2026-12-12T08:35:24+00:00",
+ "generated_at": "2026-12-12T09:17:48+00:00",
  "teams": [
   {
    "slug": "nrg-97",
@@ -90,8 +90,8 @@
   "side": "defender",
   "agent": "vyse",
   "ability": "razorvine",
-  "phase": "action_all",
-  "title": "NRG · Lotus · defence · Vyse Razorvine",
+  "phase": "prep",
+  "title": "NRG · Lotus · defence · Vyse Razorvine (buy phase)",
   "data_note": "Corpus = every locally available GRID series that includes the demo team (see config/corpus-core.json)."
  },
  "notices": {
@@ -112,13 +112,13 @@
    "series": 44,
    "games": 104,
    "rounds": 2203,
-   "casts": 75417,
-   "unlinked": 9556
+   "casts": 81945,
+   "unlinked": 3028
   }
  },
  "totals": {
-  "clusters": 503,
-  "clusters_stable": 212,
+  "clusters": 512,
+  "clusters_stable": 213,
   "rounds": 2203
  }
 }

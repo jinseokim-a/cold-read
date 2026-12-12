@@ -89,14 +89,15 @@ def run(parquet_dir: pathlib.Path, derived_dir: pathlib.Path, out: pathlib.Path,
         for c in rows:
             n = n_by.get((c["team_id"], c["map"], c["side"], c["agent"]),
                          {p: 0 for p in config.PHASES})
-            gates = _gates(c, n)
+            gates = _gates(c, n, c.get("family", "action"))
             cluster_out.append({
+                "family": c.get("family", "action"),
                 "map": c["map"], "side": c["side"], "agent": c["agent"], "ability": c["ability"],
                 "rank": c["rank"], "u": c["centre_u"], "v": c["centre_v"],
                 "samples": c["samples"],
-                "k": {"action_all": c["k_0_20"] + c["k_20_40"] + c["k_40p"] if False else c["rounds_action"],
+                "k": {"action_all": c["rounds_action"] if c.get("family", "action") == "action" else 0,
                       "0-20": c["k_0_20"], "20-40": c["k_20_40"], "40+": c["k_40p"],
-                      "prep": c["k_prep"]},
+                      "prep": c["k_prep"] if c.get("family") == "prep" else 0},
                 "series": c["series_count"], "stable": bool(c["stable"]),
                 "shift": c["shift_cm"], "gates": gates,
             })
@@ -147,8 +148,8 @@ def cluster_out_rows(by_team: dict[str, list[dict[str, Any]]], teams: list[str])
     return [c for t in teams for c in by_team.get(t, [])]
 
 
-def _gates(cluster: dict[str, Any], n: dict[str, int]) -> dict[str, Any]:
-    n_action = n.get("action_all", 0)
+def _gates(cluster: dict[str, Any], n: dict[str, int], family: str = "action") -> dict[str, Any]:
+    n_action = n.get("prep", 0) if family == "prep" else n.get("action_all", 0)
     k = cluster["rounds_action"]
     return {
         "n_ok": n_action >= config.N_MIN,

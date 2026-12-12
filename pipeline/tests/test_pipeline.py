@@ -49,8 +49,11 @@ def test_ingest_tables(built: dict[str, pathlib.Path]) -> None:
 def test_phase_split_keeps_prep_out_of_action(built: dict[str, pathlib.Path]) -> None:
     rows = derive_rows(built, "casts")
     phases = {r["phase"] for r in rows}
-    assert "prep" not in phases or all(r["phase"] != "prep" for r in rows if r["in_grid"])
+    # Buy-phase casts may be reported in-grid (sentinel setup before the barrier drops), so prep
+    # is a phase of its own. What must never happen is a prep cast counted inside an action phase.
     assert {"0-20", "20-40", "40+"} <= phases
+    assert all(r["in_grid"] for r in rows if r["phase"] != "prep")
+    assert all(r["clock_s"] >= 0 for r in rows if r["phase"] != "prep")
 
 
 def test_eligibility_counts_rounds_without_casts(built: dict[str, pathlib.Path]) -> None:

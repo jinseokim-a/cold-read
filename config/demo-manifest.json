@@ -1,12 +1,16 @@
 {
  "description": "Demo manifest. One place for the team, map, side, agent, ability and phase used by the CLI, the app's first screen, the verification scenario and the video.",
- "team_ids": ["97"],
- "team_names": ["NRG"],
+ "team_ids": [
+  "97"
+ ],
+ "team_names": [
+  "NRG"
+ ],
  "map": "lotus",
  "side": "defender",
  "agent": "vyse",
  "ability": "razorvine",
- "phase": "action_all",
- "title": "NRG · Lotus · defence · Vyse Razorvine",
+ "phase": "prep",
+ "title": "NRG · Lotus · defence · Vyse Razorvine (buy phase)",
  "data_note": "Corpus = every locally available GRID series that includes the demo team (see config/corpus-core.json)."
 }

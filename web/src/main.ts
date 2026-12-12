@@ -1,5 +1,6 @@
-import { drawAtlas } from "./atlas";
-import { downloadPdf, sideWord } from "./pdf";
+import { drawAtlas, zoneAt, zoneThumbnail } from "./atlas";
+import { downloadPdf, type PdfContext } from "./pdf";
+import { sideWord } from "./types";
 import {
   PHASES, PHASE_LABEL, ROLES, clusterId,
   type BriefItem, type Cluster, type IndexFile, type Phase, type StoredBrief, type TeamFile,
@@ -212,11 +213,16 @@ function visibleClustersAll(): Cluster[] {
   return team.clusters.filter((c) => c.map === map && c.side === side && c.agent === agent);
 }
 
+function familyForPhase(phase: Phase): "action" | "prep" {
+  return phase === "prep" ? "prep" : "action";
+}
+
 function filteredClusters(): Cluster[] {
-  const { ability } = state.filters!;
-  const rows = visibleClustersAll();
+  const { ability, phase } = state.filters!;
+  const family = familyForPhase(phase);
+  const rows = visibleClustersAll().filter((c) => (c.family ?? "action") === family);
   const subset = ability ? rows.filter((c) => c.ability === ability) : rows;
-  return subset.sort((a, b) => (b.k[state.filters!.phase] ?? 0) - (a.k[state.filters!.phase] ?? 0) || a.rank - b.rank);
+  return subset.sort((a, b) => (b.k[phase] ?? 0) - (a.k[phase] ?? 0) || a.rank - b.rank);
 }
 
 function denominatorFor(): number {
@@ -229,6 +235,7 @@ function denominatorFor(): number {
 
 function renderAll(): void {
   renderDenominator();
+  renderLead();
   renderAtlas();
   renderZones();
   renderEvidence();
@@ -244,6 +251,13 @@ function renderDenominator(): void {
     <div><strong>n = ${n}</strong> eligible ${team} rounds</div>
     <div class="hint">${f.map} · ${sideWord(f.side)} · ${f.agent} · ${PHASE_LABEL[f.phase]}</div>`;
   $("phase-hint").textContent = phaseHint(f.phase);
+  const obs = $("obs-note");
+  if (obs) {
+    const note = state.index!.notices.position_rate?.note ?? "";
+    obs.textContent = `${note} Cast positions are where the player stood, not where the utility landed.`;
+  }
+  const cap = $("summary-caption");
+  if (cap) cap.textContent = `Zones for ${f.map} · ${sideWord(f.side)} · ${f.agent} · ${PHASE_LABEL[f.phase]}; n = ${n} eligible rounds`;
 }
 
 function phaseHint(phase: Phase): string {
@@ -263,9 +277,10 @@ function renderAtlas(): void {
   const rows = filteredClusters();
   const silhouette = state.silhouettes[f.map];
   drawAtlas(canvas, {
-    team: state.team!,
+    teamId: state.team!.team.team_id,
     clusters: rows,
     phase: f.phase,
+    n: denominatorFor(),
     selectedId: state.selected,
     silhouette,
     showSilhouette: ($("show-silhouette") as HTMLInputElement).checked,
@@ -276,25 +291,60 @@ function renderAtlas(): void {
     `Circle size is k. Background is a density silhouette from positional samples, not game art.`;
 
   canvas.onclick = (ev) => {
-    const rect = canvas.getBoundingClientRect();
-    const x = ((ev.clientX - rect.left) / rect.width) * canvas.width;
-    const y = ((ev.clientY - rect.top) / rect.height) * canvas.height;
-    const pad = 26;
-    const size = Math.min(canvas.width, canvas.height) - pad * 2;
-    let best: { id: string; d: number } | null = null;
-    for (const c of rows) {
-      const cx = pad + c.u * size;
-      const cy = pad + (1 - c.v) * size;
-      const d = Math.hypot(cx - x, cy - y);
-      if (d < 34 && (!best || d < best.d)) best = { id: clusterId(state.team!.team.team_id, c), d };
-    }
-    if (best) {
-      state.selected = best.id;
-      renderAtlas();
-      renderZones();
-      renderEvidence();
+    const hit = zoneAt(canvas, rows, f.phase, ev.clientX, ev.clientY);
+    if (hit) selectZone(hit);
+  };
+  canvas.onkeydown = (ev) => {
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    const current = rows.findIndex((r) => clusterId(state.team!.team.team_id, r) === state.selected);
+    if (current < 0 && rows.length > 0) {
+      ev.preventDefault();
+      selectZone(rows[0]);
     }
   };
+}
+
+function selectZone(c: Cluster): void {
+  state.selected = clusterId(state.team!.team.team_id, c);
+  renderAtlas();
+  renderZones();
+  renderEvidence();
+  renderLead();
+}
+
+function renderLead(): void {
+  const body = $("lead-body");
+  const rows = filteredClusters();
+  const c = rows.find((r) => clusterId(state.team!.team.team_id, r) === state.selected) ?? rows[0];
+  if (!c) {
+    body.innerHTML = `<p class="hint">No zone for this filter yet. Widen the phase or pick another agent.</p>`;
+    return;
+  }
+  const f = state.filters!;
+  const n = denominatorFor();
+  const k = c.k[f.phase] ?? 0;
+  const share = n >= 20 ? ` (${((k / n) * 100).toFixed(0)}%)` : "";
+  const gates = [
+    gateChip(c.gates.n_ok, `n ${c.gates.n}`),
+    gateChip(c.gates.k_ok, `k ${c.gates.k}`),
+    gateChip(c.gates.series_ok, `${c.gates.series} series`),
+    gateChip(c.stable, c.stable ? `stable, shift ${c.shift} cm` : "unstable"),
+  ].join(" ");
+  body.innerHTML = `
+    <p class="lead-line"><b>${state.team!.team.name}</b> cast <b>${c.agent} ${c.ability}</b> from this zone in
+      <b>${k} of ${n}</b> eligible rounds${share}, confirmed in <b>${c.series} series</b>
+      (${PHASE_LABEL[f.phase]}, ${f.map} ${sideWord(f.side)}).</p>
+    <div class="lead-gates">${gates}</div>
+    <div class="lead-actions">
+      <button type="button" id="lead-pin" ${c.gates.pinnable ? "" : "disabled"}>${c.gates.pinnable ? "Pin to brief" : "Not pinnable"}</button>
+      <span class="hint">${c.gates.pinnable ? "Passes every gate." : "A gate is below its threshold; see the zone list."}</span>
+    </div>`;
+  const pin = document.getElementById("lead-pin") as HTMLButtonElement | null;
+  pin?.addEventListener("click", () => pinStatement(c));
+}
+
+function gateChip(ok: boolean, label: string): string {
+  return `<span class="chip ${ok ? "ok" : "warn"}">${ok ? "pass" : "fail"} · ${label}</span>`;
 }
 
 function renderZones(): void {
@@ -599,27 +649,61 @@ function shareUrl(): string {
   return `${location.origin}${location.pathname}?${params.toString()}`;
 }
 
+function thumbFor(b: BriefItem): string | null {
+  const uv = zoneUv(b);
+  return zoneThumbnail(state.silhouettes[b.map], uv.u, uv.v, rankOf(b));
+}
+
+function rankOf(b: BriefItem): number {
+  const parts = b.id.split("|");
+  return Number(parts[parts.length - 1]) || 1;
+}
+
+function zoneUv(b: BriefItem): { u: number; v: number } {
+  const team = state.team!;
+  const c = team.clusters.find((row) => clusterId(team.team.team_id, row) === b.id);
+  return { u: c?.u ?? 0.5, v: c?.v ?? 0.5 };
+}
+
 function exportPdf(): void {
   if (state.brief.length === 0) {
     announce("Pin at least one statement before exporting.");
     return;
   }
   const f = state.filters!;
-  const result = downloadPdf({
-    teamName: state.team!.team.name,
-    map: f.map, side: f.side, agent: f.agent, ability: f.ability, phase: f.phase,
-    items: [...state.brief].sort((a, b) => a.order - b.order),
-    methodVersion: state.index!.method_version,
-    dataVersion: state.index!.data_version,
-    shareUrl: shareUrl(),
-    positionNote:
-      "Zones are cast positions, not device or landing positions. k counts distinct eligible rounds; " +
-      "n counts eligible rounds for this composition and phase. Stability is a leave-one-series-out check.",
-    overflow: false,
-  }, `coldread-brief-${state.team!.team.slug}-${f.map}.pdf`);
-  announce(result.overflow
-    ? `Exported ${result.pages} pages. The brief did not fit one page; split it by role or map and export again.`
-    : "Exported a one-page PDF.");
+  const items = [...state.brief].sort((a, b) => a.order - b.order);
+  const link = shareUrl();
+  const ctx: PdfContext = {
+    title: "Cold Read — pre-match brief",
+    subtitle:
+      `${state.team!.team.name} · ${f.map} · ${sideWord(f.side)} · ${f.agent} ${f.ability} · ${PHASE_LABEL[f.phase]}`,
+    statements: items.map((b) => ({
+      text: b.text,
+      facts: `${b.k}/${b.n} eligible rounds · ${b.series} series · ${PHASE_LABEL[b.phase]} · ${b.map}, ${sideWord(b.side)}`,
+      stability: b.stable
+        ? `stable when any one series is removed (centre shift ${b.shift} cm)`
+        : "stability not met — exploratory only",
+      role: b.role,
+      link,
+      thumb: thumbFor(b),
+    })),
+    notes: [
+      "Zones are cast positions. The data does not record where a device or projectile lands, so no statement here says where utility was placed.",
+      "k counts distinct eligible rounds in the zone; n counts eligible rounds for this composition and phase, including rounds with no cast. A round can sit in more than one zone, so zone counts are not additive.",
+      "An Operator or buy-rate claim is not part of this release.",
+      state.index!.notices.position_rate?.note ?? "",
+    ].filter(Boolean),
+    versionLine: `${state.index!.method_version} · ${state.index!.data_version}`,
+  };
+  const fit = downloadPdf(ctx, `coldread-brief-${state.team!.team.slug}-${f.map}.pdf`);
+  if (!fit.fits) {
+    announce(
+      `Only ${fit.fitCount} of ${items.length} statements fit on one page, so nothing was exported. ` +
+      `Remove or split the brief, then export again.`,
+    );
+    return;
+  }
+  announce("Exported a one-page PDF.");
 }
 
 /* ------------------------------------------------------------- wiring --- */

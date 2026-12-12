@@ -148,7 +148,7 @@ def run(data_dir: pathlib.Path, derived_dir: pathlib.Path, public_dir: pathlib.P
             gates = c.get("gates") or {}
             if gates.get("pinnable"):
                 n = gates.get("n", 0)
-                k = c["k"]["action_all"]
+                k = c["k"]["prep"] if c.get("family") == "prep" else c["k"]["action_all"]
                 if n < config.N_MIN or k < config.K_MIN or gates.get("series", 0) < config.SERIES_MIN:
                     bad_pins.append(c.get("ability", "?"))
     checks.append(Check("pin_gates", "pass" if not bad_pins else "fail",

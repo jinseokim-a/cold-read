@@ -155,17 +155,18 @@ def run(parquet_dir: pathlib.Path, out: pathlib.Path) -> dict[str, Any]:
                 n_counter[(row["team_id"], row["map"], row["side"], row["agent"], phase)] += 1
 
     # ---- casts grouped for clustering (action phases only) ----------------
-    groups: dict[tuple[str, str, str, str, str], list[dict[str, Any]]] = collections.defaultdict(list)
+    groups: dict[tuple[str, str, str, str, str, str], list[dict[str, Any]]] = collections.defaultdict(list)
     for c in casts:
-        if c["phase"] == "prep":
+        if c["quality"] != "ok":
             continue
-        if not c["in_grid"] or c["quality"] != "ok":
+        if c["phase"] != "prep" and not c["in_grid"]:
             continue
         if c["x"] is None or c["y"] is None or not c["ability"]:
             continue
+        family = "prep" if c["phase"] == "prep" else "action"
         key = (c["team_id"], c["team_name"], round_info.get(c["round_id"], {}).get("map") or "",
                (round_info.get(c["round_id"], {}).get("teams", {}).get(c["team_id"], (None, None))[1] or ""),
-               c["agent"], c["ability"])
+               c["agent"], c["ability"], family)
         if not key[2] or not key[3]:
             continue
         groups[key].append(c)
@@ -174,31 +175,36 @@ def run(parquet_dir: pathlib.Path, out: pathlib.Path) -> dict[str, Any]:
 
     cluster_rows: list[dict[str, Any]] = []
     evidence_rows: list[dict[str, Any]] = []
-    for (team_id, team_name, map_name, side, agent, ability), rows in groups.items():
+    for (team_id, team_name, map_name, side, agent, ability, family), rows in groups.items():
         if agent is None or ability is None:
             continue
         points = [(r["x"], r["y"], r["round_id"], r["series_id"], r["phase"], _phase_clock(r))
                   for r in rows]
-        clusters = dbscan([(p[0], p[1], p[2], p[3]) for p in points], config.DBSCAN_RADIUS_CM,
-                          config.MIN_CLUSTER_ROUNDS)
+        # Pass the full rows so a cluster keeps its own casts; single-linkage clusters can be
+        # wider than the radius, and re-filtering by the centroid would undercount k.
+        clusters = dbscan(points, config.DBSCAN_RADIUS_CM, config.MIN_CLUSTER_ROUNDS)
         if not clusters:
             continue
         loso = _loso(points, clusters)
         bounds = map_bounds.get(map_name)
         for rank, cl in enumerate(clusters[:3], start=1):
-            pts = [p for p in points if p[2] in cl["rounds"] and _dist((p[0], p[1]), (cl["x"], cl["y"])) <= 400.0 * 1.0001]
+            pts = cl["points"]
             k = _k_by_phase(pts)
-            n_action = n_counter[(team_id, map_name, side, agent, "action_all")]
+            n_family = n_counter[(team_id, map_name, side, agent,
+                                 "prep" if family == "prep" else "action_all")]
             cu, cv = _normalise(cl["x"], cl["y"], bounds)
             stable, shift, top3 = loso.get(id(cl), (False, None, False))
-            key = f"{team_id}|{map_name}|{side}|{agent}|{ability}|{rank}"
+            key = f"{team_id}|{map_name}|{side}|{agent}|{ability}|{rank}|{family}"
             cluster_rows.append({
                 "cluster_key": key, "team_id": team_id, "team_name": team_name,
                 "map": map_name, "side": side, "agent": agent, "ability": ability, "rank": rank,
                 "centre_x": cl["x"], "centre_y": cl["y"], "centre_u": cu, "centre_v": cv,
-                "samples": cl["samples"], "rounds_action": len(cl["rounds"]),
-                "n_action": n_action,
-                "k_0_20": k["0-20"], "k_20_40": k["20-40"], "k_40p": k["40+"], "k_prep": k["prep"],
+                "family": family, "samples": cl["samples"], "rounds_action": len(cl["rounds"]),
+                "n_action": n_family,
+                "k_0_20": k["0-20"] if family == "action" else 0,
+                "k_20_40": k["20-40"] if family == "action" else 0,
+                "k_40p": k["40+"] if family == "action" else 0,
+                "k_prep": k["prep"] if family == "prep" else 0,
                 "series_count": len(cl["series"]),
                 "series_keys": sorted(cl["series"]), "stable": stable,
                 "shift_cm": shift, "top3_stable": top3,

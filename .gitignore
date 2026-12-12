@@ -30,3 +30,4 @@ __pycache__/
 
 # Note: web/public/data/*.json is intentionally NOT ignored — it holds the published
 # aggregates that the static site needs.
+.pages/

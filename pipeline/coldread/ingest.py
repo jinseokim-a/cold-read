@@ -238,17 +238,22 @@ def run(data_dir: pathlib.Path, corpus: pathlib.Path, out: pathlib.Path) -> dict
             skipped.append({"series_id": series_id, "reason": "no_supplement", "detail": ""})
             continue
 
-        window: dict[str, list[tuple[float, int, str]]] = {}
+        # (freeze, action, round_id, freeze_is_sane). A freeze timestamp is only trusted when it
+        # sits inside a plausible buy window before its own action start; restarted maps can leave
+        # a freeze event from an earlier attempt far before the action phase.
+        window: dict[str, list[tuple[float, float, str, bool]]] = {}
         for row in round_rows:
             if row["series_id"] != series_id:
                 continue
             action = parse_ts(row["action_ts"]).timestamp()
-            freeze = parse_ts(row["freeze_ts"]).timestamp() if row["freeze_ts"] else action - 30
-            window.setdefault(row["game_id"], []).append((freeze, action, row["round_id"]))
+            freeze = parse_ts(row["freeze_ts"]).timestamp() if row["freeze_ts"] else None
+            sane = freeze is not None and 0 < action - freeze <= 90
+            window.setdefault(row["game_id"], []).append((freeze if freeze is not None else action - 30,
+                                                          action, row["round_id"], sane))
         for gid in window:
             window[gid].sort()
 
-        for rec in read_jsonl_zst(supplement):
+        for rec_index, rec in enumerate(read_jsonl_zst(supplement)):
             pos = (rec.get("interpolated") or {}).get("position")
             quality = rec.get("quality")
             t = rec.get("occurred_at")
@@ -264,18 +269,20 @@ def run(data_dir: pathlib.Path, corpus: pathlib.Path, out: pathlib.Path) -> dict
             round_id = None
             rounds_for_game = window[gid]
             in_grid = bool(rec.get("in_grid"))
-            for idx, (freeze, action, rid) in enumerate(rounds_for_game):
-                next_action = rounds_for_game[idx + 1][1] if idx + 1 < len(rounds_for_game) else None
-                # GRID reports an ability use only inside a round, so an in-grid cast is
-                # always an action-phase cast. Off-grid casts can only be prep casts, and
-                # only when exactly one buy phase can own them (PRD 6.1).
-                if in_grid and action <= ts and (next_action is None or ts < next_action):
+            for idx, (freeze, action, rid, sane) in enumerate(rounds_for_game):
+                nxt = rounds_for_game[idx + 1] if idx + 1 < len(rounds_for_game) else None
+                next_boundary = nxt[0] if (nxt and nxt[3]) else (nxt[1] if nxt else None)
+                # A cast inside the buy window belongs to that round's prep phase, whether or not
+                # GRID marks it in-round: sentinel setup happens before the barrier drops and the
+                # product is about exactly that. The buy window is only trusted when its freeze
+                # timestamp sits in a plausible range (see ``sane``).
+                if sane and freeze <= ts < action:
+                    phase, round_id = "prep", rid
+                    break
+                if action <= ts and (next_boundary is None or ts < next_boundary):
                     clock = ts - action
                     phase = "0-20" if clock < 20 else ("20-40" if clock < 40 else "40+")
                     round_id = rid
-                    break
-                if not in_grid and freeze <= ts < action:
-                    phase, round_id = "prep", rid
                     break
             if round_id is None:
                 stats["unlinked"] += 1
@@ -291,13 +298,13 @@ def run(data_dir: pathlib.Path, corpus: pathlib.Path, out: pathlib.Path) -> dict
                 reject["no_roster"] += 1
                 continue
             cast_rows.append({
-                "cast_id": rec.get("grid_event_id") or f"{series_id}:{t}:{rec.get('player_id')}",
+                "cast_id": rec.get("grid_event_id") or f"{series_id}:{rec_index}:{rec.get('player_id')}",
                 "round_id": round_id, "series_id": series_id, "game_id": gid,
                 "team_id": prow["team_id"], "team_name": prow["team_name"],
                 "player_id": rec.get("player_id"), "agent": prow["character_name"],
                 "ability": rec.get("ability"), "slot": rec.get("slot"), "phase": phase,
                 "clock_s": (parse_ts(t).timestamp() - next(
-                    (a for f, a, r in rounds_for_game if r == round_id), ts)),
+                    (a for _f, a, r, _sane in rounds_for_game if r == round_id), ts)),
                 "t": t, "x": pos.get("x"), "y": pos.get("y"), "z": pos.get("z"),
                 "quality": quality, "in_grid": bool(rec.get("in_grid")),
             })

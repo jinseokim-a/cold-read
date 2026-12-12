@@ -31,7 +31,7 @@ globbing, so a build is reproducible from the list alone.
 
 | Phase | Window | Cast eligibility |
 |---|---|---|
-| `prep` | freeze start → action start | only casts the feed does **not** report as in-round (`in_grid: false`) |
+| `prep` | freeze start → action start | any cast in the buy window, including in-grid ones (sentinel setup happens here); the window is used only when its freeze timestamp is plausible |
 | `0-20` | [0, 20) s after action start | `in_grid: true`, `quality: ok` |
 | `20-40` | [20, 40) s | same |
 | `40+` | [40, round end) | same |
@@ -49,8 +49,11 @@ buckets counts once. Buy-phase casts are never added to an action denominator.
 - The cast position is the supplement's `interpolated.position`, in centimetres.
 - Casts whose `quality` is not `ok` are not used for zones; no nearest-frame substitution and no
   extrapolation.
-- Casts the supplement marks `in_grid: false` can only enter `prep`, and only when exactly one buy
-  phase can own them.
+- A cast whose timestamp falls in exactly one buy window enters `prep` for that round. This is
+  where defensive setup happens, so prep is treated as its own family of zones rather than mixed
+  into the action phases.
+- A cast outside every buy window and action phase is excluded and reported, never attached to the
+  nearest round.
 - **No landing point is computed.** The feed does not record where a device or projectile lands, so
   every surface in the app says "cast from", never "placed at".
 
