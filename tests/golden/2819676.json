@@ -1,0 +1,12 @@
+{
+ "series_id": "2819676",
+ "label": "Cloud9 vs FURIA (VCT Americas Stage 2 2025)",
+ "games": 2,
+ "rounds": 36,
+ "casts_total": 1091,
+ "first_round_sides": [
+  "attacker",
+  "defender"
+ ],
+ "note": "counted by tests/make_golden.py from the raw feed, independent of the pipeline"
+}

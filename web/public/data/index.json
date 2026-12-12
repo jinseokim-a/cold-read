@@ -1,0 +1,124 @@
+{
+ "method_version": "coldread-method-0.2.0",
+ "data_version": "coldread-data-0.1.0",
+ "generated_at": "2026-12-12T08:35:24+00:00",
+ "teams": [
+  {
+   "slug": "nrg-97",
+   "name": "NRG",
+   "team_id": "97",
+   "file": "team-nrg-97.json"
+  }
+ ],
+ "maps": [
+  "abyss",
+  "ascent",
+  "bind",
+  "corrode",
+  "fracture",
+  "haven",
+  "icebox",
+  "lotus",
+  "pearl",
+  "split",
+  "summit",
+  "sunset"
+ ],
+ "abilities": [
+  "aftershock",
+  "alarmbot",
+  "arc-rose",
+  "blast-pack",
+  "blindside",
+  "boom-bot",
+  "cascade",
+  "cloudburst",
+  "cyber-cage",
+  "dark-cover",
+  "fast-lane",
+  "fault-line",
+  "flash-drive",
+  "flashpoint",
+  "frag-ment",
+  "gatecrash",
+  "guided-salvo",
+  "haunt",
+  "high-gear",
+  "high-tide",
+  "incendiary",
+  "light-speed",
+  "nanoswarm",
+  "nebula-dissipate",
+  "owl-drone",
+  "paint-shells",
+  "paranoia",
+  "poison-cloud",
+  "prowler",
+  "razorvine",
+  "recon-bolt",
+  "refract",
+  "relay-bolt",
+  "saturate",
+  "seize",
+  "shear",
+  "shock-bolt",
+  "shrouded-step",
+  "sky-smoke",
+  "snake-bite",
+  "special-delivery",
+  "spycam",
+  "stars",
+  "stealth-drone",
+  "steel-garden",
+  "stim-beacon",
+  "tailwind",
+  "toxic-screen",
+  "trapwire",
+  "turret",
+  "wingman",
+  "zero-point"
+ ],
+ "demo": {
+  "description": "Demo manifest. One place for the team, map, side, agent, ability and phase used by the CLI, the app's first screen, the verification scenario and the video.",
+  "team_ids": [
+   "97"
+  ],
+  "team_names": [
+   "NRG"
+  ],
+  "map": "lotus",
+  "side": "defender",
+  "agent": "vyse",
+  "ability": "razorvine",
+  "phase": "action_all",
+  "title": "NRG · Lotus · defence · Vyse Razorvine",
+  "data_note": "Corpus = every locally available GRID series that includes the demo team (see config/corpus-core.json)."
+ },
+ "notices": {
+  "position_rate": {
+   "note": "VCT Americas 2025 series carry 1 Hz movement samples; 2026 series 5 Hz",
+   "games_by_patch": {
+    "10.00": 5,
+    "10.01": 3,
+    "10.05": 5,
+    "10.06": 4,
+    "10.07": 4,
+    "11.00": 27
+   }
+  },
+  "phase_rule": "prep is reported separately and is not part of action_all",
+  "cast_only": "zones are cast positions, not device or landing positions",
+  "ingest": {
+   "series": 44,
+   "games": 104,
+   "rounds": 2203,
+   "casts": 75417,
+   "unlinked": 9556
+  }
+ },
+ "totals": {
+  "clusters": 503,
+  "clusters_stable": 212,
+  "rounds": 2203
+ }
+}

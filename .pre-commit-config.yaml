@@ -1,0 +1,17 @@
+# Blocks commits that would redistribute the licensed match data.
+# Install with: pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: no-licensed-data
+        name: no licensed GRID data in git
+        entry: python3 scripts/check_no_data.py
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: no-forbidden-identifiers-in-public
+        name: public aggregates carry no round/game/series ids
+        entry: python3 scripts/check_public_files.py
+        language: system
+        pass_filenames: false
+        always_run: true

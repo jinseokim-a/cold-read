@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cold Read — pre-match scouting desk</title>
+    <meta name="description" content="Repeated utility cast zones with evidence counts, for VALORANT coaching staff." />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">CR</span>
+        <div>
+          <h1>Cold Read</h1>
+          <p class="sub">Pre-match scouting desk · cast zones with evidence</p>
+        </div>
+      </div>
+      <div class="meta" id="meta"></div>
+    </header>
+
+    <main>
+      <section class="filters" aria-labelledby="filters-title">
+        <h2 id="filters-title">Filters</h2>
+        <div class="filter-grid" id="filters"></div>
+        <div class="denominator" id="denominator" aria-live="polite"></div>
+        <p class="hint" id="phase-hint"></p>
+      </section>
+
+      <section class="atlas" aria-labelledby="atlas-title">
+        <div class="atlas-head">
+          <h2 id="atlas-title">Utility Atlas</h2>
+          <div class="atlas-tools">
+            <label class="toggle"><input type="checkbox" id="show-silhouette" checked /> map silhouette</label>
+            <label class="toggle"><input type="checkbox" id="show-labels" checked /> zone labels</label>
+          </div>
+        </div>
+        <p class="caption" id="atlas-caption"></p>
+        <div class="canvas-wrap">
+          <canvas id="atlas-canvas" width="720" height="720" role="img"
+                  aria-label="Map of cast zones. The table below lists the same zones with counts."></canvas>
+          <div class="legend" id="legend"></div>
+        </div>
+        <details class="summary">
+          <summary>Zone summary table (same data as the map)</summary>
+          <table id="summary-table">
+            <caption>Zones for the current filters, with round counts and gates</caption>
+            <thead>
+              <tr><th scope="col">Zone</th><th scope="col">Agent · ability</th><th scope="col">k/n</th>
+                  <th scope="col">Series</th><th scope="col">Stability</th><th scope="col">Pinnable</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </details>
+      </section>
+
+      <section class="zones" aria-labelledby="zones-title">
+        <h2 id="zones-title">Zones</h2>
+        <p class="caption">A zone is a cluster of cast positions (400 cm radius) by the same team, map,
+          side, agent and ability. k counts distinct rounds; n counts eligible rounds where that agent
+          was in the composition and the phase was observable.</p>
+        <ol class="zone-list" id="zone-list"></ol>
+        <div class="empty" id="zones-empty" hidden></div>
+      </section>
+
+      <section class="evidence" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">Evidence for the selected zone</h2>
+        <div id="evidence-body" class="evidence-body">
+          <p class="hint">Select a zone to see its gates, denominators and exclusions.</p>
+        </div>
+      </section>
+
+      <section class="brief" aria-labelledby="brief-title">
+        <div class="brief-head">
+          <h2 id="brief-title">Brief</h2>
+          <div class="brief-actions">
+            <label class="role-filter">Role
+              <select id="role-filter"><option value="all">all</option></select>
+            </label>
+            <button id="export-pdf" type="button">Export PDF</button>
+            <button id="copy-link" type="button" class="ghost">Copy link</button>
+            <button id="clear-brief" type="button" class="ghost">Clear</button>
+          </div>
+        </div>
+        <p class="caption">Only statements that pass every gate can be pinned. Each line keeps its k/n,
+          series count, phase and the method/data version it came from.</p>
+        <ol class="brief-list" id="brief-list"></ol>
+        <div class="empty" id="brief-empty">No statements pinned yet. Pick a zone and press “Pin”.</div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <noscript><p>This tool needs JavaScript. The CSV export of the zone table is available from the CLI.</p></noscript>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Cast positions only — the data does not record where a device or projectile lands. Operators
+        possession, landing inference and win-rate claims are out of scope for this release.</p>
+      <p id="foot-meta"></p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

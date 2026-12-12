@@ -1,0 +1,482 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/derive.py</file>
+  <line>147</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/derive.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'elig'</description>
+  <highlighted_element>elig</highlighted_element>
+  <language>Python</language>
+  <offset>57</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/derive.py</file>
+  <line>154</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/derive.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'elig'</description>
+  <highlighted_element>elig</highlighted_element>
+  <language>Python</language>
+  <offset>25</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/derive.py</file>
+  <line>186</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/derive.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'loso'</description>
+  <highlighted_element>loso</highlighted_element>
+  <language>Python</language>
+  <offset>8</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/derive.py</file>
+  <line>230</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/derive.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'loso'</description>
+  <highlighted_element>loso</highlighted_element>
+  <language>Python</language>
+  <offset>5</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/config.py</file>
+  <line>12</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/config.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'LOSO'</description>
+  <highlighted_element>LOSO</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/config.py</file>
+  <line>13</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/config.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'LOSO'</description>
+  <highlighted_element>LOSO</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/config.py</file>
+  <line>22</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/config.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'trapwire'</description>
+  <highlighted_element>trapwire</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/config.py</file>
+  <line>23</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/config.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'alarmbot'</description>
+  <highlighted_element>alarmbot</highlighted_element>
+  <language>Python</language>
+  <offset>13</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/config.py</file>
+  <line>23</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/config.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'nanoswarm'</description>
+  <highlighted_element>nanoswarm</highlighted_element>
+  <language>Python</language>
+  <offset>33</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/config.py</file>
+  <line>24</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/config.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vyse'</description>
+  <highlighted_element>vyse</highlighted_element>
+  <language>Python</language>
+  <offset>5</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/config.py</file>
+  <line>24</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/config.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vyse'</description>
+  <highlighted_element>vyse</highlighted_element>
+  <language>Python</language>
+  <offset>22</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/config.py</file>
+  <line>24</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/config.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'razorvine'</description>
+  <highlighted_element>razorvine</highlighted_element>
+  <language>Python</language>
+  <offset>27</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/config.py</file>
+  <line>24</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/config.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vyse'</description>
+  <highlighted_element>vyse</highlighted_element>
+  <language>Python</language>
+  <offset>40</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/config.py</file>
+  <line>26</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/config.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'gravnet'</description>
+  <highlighted_element>gravnet</highlighted_element>
+  <language>Python</language>
+  <offset>39</offset>
+  <length>7</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/ingest.py</file>
+  <line>95</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/ingest.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'etype'</description>
+  <highlighted_element>etype</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/ingest.py</file>
+  <line>123</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/ingest.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'freezetime'</description>
+  <highlighted_element>freezetime</highlighted_element>
+  <language>Python</language>
+  <offset>40</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/ingest.py</file>
+  <line>123</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/ingest.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'freezetime'</description>
+  <highlighted_element>freezetime</highlighted_element>
+  <language>Python</language>
+  <offset>66</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/ingest.py</file>
+  <line>131</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/ingest.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'freezetime'</description>
+  <highlighted_element>freezetime</highlighted_element>
+  <language>Python</language>
+  <offset>43</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/ingest.py</file>
+  <line>188</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/ingest.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'mrow'</description>
+  <highlighted_element>mrow</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/ingest.py</file>
+  <line>190</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/ingest.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'bmin'</description>
+  <highlighted_element>bmin</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/ingest.py</file>
+  <line>191</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/ingest.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'bmax'</description>
+  <highlighted_element>bmax</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/fixtures.py</file>
+  <line>44</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/fixtures.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'freezetime'</description>
+  <highlighted_element>freezetime</highlighted_element>
+  <language>Python</language>
+  <offset>64</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/fixtures.py</file>
+  <line>48</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/fixtures.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'freezetime'</description>
+  <highlighted_element>freezetime</highlighted_element>
+  <language>Python</language>
+  <offset>53</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/fixtures.py</file>
+  <line>51</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/fixtures.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'freezetime'</description>
+  <highlighted_element>freezetime</highlighted_element>
+  <language>Python</language>
+  <offset>62</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/fixtures.py</file>
+  <line>55</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/fixtures.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'freezetime'</description>
+  <highlighted_element>freezetime</highlighted_element>
+  <language>Python</language>
+  <offset>51</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/fixtures.py</file>
+  <line>80</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/fixtures.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'razorvine'</description>
+  <highlighted_element>razorvine</highlighted_element>
+  <language>Python</language>
+  <offset>28</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/fixtures.py</file>
+  <line>127</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/fixtures.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vyse'</description>
+  <highlighted_element>vyse</highlighted_element>
+  <language>Python</language>
+  <offset>32</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/fixtures.py</file>
+  <line>133</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/fixtures.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vyse'</description>
+  <highlighted_element>vyse</highlighted_element>
+  <language>Python</language>
+  <offset>51</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/fixtures.py</file>
+  <line>133</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/fixtures.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'Vyse'</description>
+  <highlighted_element>Vyse</highlighted_element>
+  <language>Python</language>
+  <offset>56</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/verify.py</file>
+  <line>4</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/verify.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'pinnable'</description>
+  <highlighted_element>pinnable</highlighted_element>
+  <language>Python</language>
+  <offset>44</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/verify.py</file>
+  <line>83</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/verify.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'elig'</description>
+  <highlighted_element>elig</highlighted_element>
+  <language>Python</language>
+  <offset>16</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/verify.py</file>
+  <line>130</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/verify.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'goldens'</description>
+  <highlighted_element>goldens</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/verify.py</file>
+  <line>149</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/verify.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'pinnable'</description>
+  <highlighted_element>pinnable</highlighted_element>
+  <language>Python</language>
+  <offset>26</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/verify.py</file>
+  <line>155</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/verify.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'pinnable'</description>
+  <highlighted_element>pinnable</highlighted_element>
+  <language>Python</language>
+  <offset>52</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/cube.py</file>
+  <line>63</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/cube.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'elig'</description>
+  <highlighted_element>elig</highlighted_element>
+  <language>Python</language>
+  <offset>25</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/cube.py</file>
+  <line>81</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/cube.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'denoms'</description>
+  <highlighted_element>denoms</highlighted_element>
+  <language>Python</language>
+  <offset>8</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/coldread/cube.py</file>
+  <line>158</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/coldread/cube.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'pinnable'</description>
+  <highlighted_element>pinnable</highlighted_element>
+  <language>Python</language>
+  <offset>9</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/test_pipeline.py</file>
+  <line>34</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/test_pipeline.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vyse'</description>
+  <highlighted_element>vyse</highlighted_element>
+  <language>Python</language>
+  <offset>42</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/test_pipeline.py</file>
+  <line>34</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/test_pipeline.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'razorvine'</description>
+  <highlighted_element>razorvine</highlighted_element>
+  <language>Python</language>
+  <offset>61</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/test_pipeline.py</file>
+  <line>57</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/test_pipeline.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'vyse'</description>
+  <highlighted_element>vyse</highlighted_element>
+  <language>Python</language>
+  <offset>100</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/test_pipeline.py</file>
+  <line>59</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/test_pipeline.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'elig'</description>
+  <highlighted_element>elig</highlighted_element>
+  <language>Python</language>
+  <offset>18</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/test_pipeline.py</file>
+  <line>92</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/test_pipeline.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'pinnable'</description>
+  <highlighted_element>pinnable</highlighted_element>
+  <language>Python</language>
+  <offset>26</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/test_pipeline.py</file>
+  <line>97</line>
+  <module>insp3</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/test_pipeline.py" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word 'pinnable'</description>
+  <highlighted_element>pinnable</highlighted_element>
+  <language>Python</language>
+  <offset>26</offset>
+  <length>8</length>
+</problem>
+</problems>
