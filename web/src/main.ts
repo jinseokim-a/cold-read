@@ -249,7 +249,7 @@ function renderDenominator(): void {
   const el = $("denominator");
   el.innerHTML = `
     <div><strong>n = ${n}</strong> eligible ${team} rounds</div>
-    <div class="hint">${f.map} · ${sideWord(f.side)} · ${f.agent} · ${PHASE_LABEL[f.phase]}</div>`;
+    <div class="hint">${f.map} · ${sideWord(f.side)} · ${displayName(f.agent)} · ${PHASE_LABEL[f.phase]}</div>`;
   $("phase-hint").textContent = phaseHint(f.phase);
   const obs = $("obs-note");
   if (obs) {
@@ -257,7 +257,7 @@ function renderDenominator(): void {
     obs.textContent = `${note} Cast positions are where the player stood, not where the utility landed.`;
   }
   const cap = $("summary-caption");
-  if (cap) cap.textContent = `Zones for ${f.map} · ${sideWord(f.side)} · ${f.agent} · ${PHASE_LABEL[f.phase]}; n = ${n} eligible rounds`;
+  if (cap) cap.textContent = `Zones for ${f.map} · ${sideWord(f.side)} · ${displayName(f.agent)} · ${PHASE_LABEL[f.phase]}; n = ${n} eligible rounds`;
 }
 
 function phaseHint(phase: Phase): string {
@@ -287,7 +287,7 @@ function renderAtlas(): void {
     showLabels: ($("show-labels") as HTMLInputElement).checked,
   });
   $("atlas-caption").textContent =
-    `${f.map} · ${sideWord(f.side)} · ${f.agent} · ${rows.length} zone${rows.length === 1 ? "" : "s"} for ${PHASE_LABEL[f.phase]}. ` +
+    `${f.map} · ${sideWord(f.side)} · ${displayName(f.agent)} · ${rows.length} zone${rows.length === 1 ? "" : "s"} for ${PHASE_LABEL[f.phase]}. ` +
     `Circle size is k. Background is a density silhouette from positional samples, not game art.`;
 
   canvas.onclick = (ev) => {
@@ -331,7 +331,7 @@ function renderLead(): void {
     gateChip(c.stable, c.stable ? `stable, shift ${c.shift} cm` : "unstable"),
   ].join(" ");
   body.innerHTML = `
-    <p class="lead-line"><b>${state.team!.team.name}</b> cast <b>${c.agent} ${c.ability}</b> from this zone in
+    <p class="lead-line"><b>${state.team!.team.name}</b> cast <b>${displayName(c.agent)} ${displayName(c.ability)}</b> from this zone in
       <b>${k} of ${n}</b> eligible rounds${share}, confirmed in <b>${c.series} series</b>
       (${PHASE_LABEL[f.phase]}, ${f.map} ${sideWord(f.side)}).</p>
     <div class="lead-gates">${gates}</div>
