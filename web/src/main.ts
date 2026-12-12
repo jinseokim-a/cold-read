@@ -2,7 +2,7 @@ import { drawAtlas, zoneAt, zoneThumbnail } from "./atlas";
 import { downloadPdf, type PdfContext } from "./pdf";
 import { sideWord } from "./types";
 import {
-  PHASES, PHASE_LABEL, ROLES, clusterId,
+  PHASES, PHASE_LABEL, ROLES, clusterId, displayName,
   type BriefItem, type Cluster, type IndexFile, type Phase, type StoredBrief, type TeamFile,
 } from "./types";
 
@@ -263,7 +263,7 @@ function renderDenominator(): void {
 function phaseHint(phase: Phase): string {
   const index = state.index!;
   if (phase === "prep") {
-    return "Buy-phase casts are only counted when exactly one following round can own them; off-grid casts with an uncertain link are excluded.";
+    return "Buy phase runs from freeze time to the barrier drop. Casts placed here belong to the round that is about to start, and they are clustered separately from action-phase casts.";
   }
   if (phase === "action_all") {
     return "Action phase only; buy-phase casts are never added to this denominator. " + (index.notices.phase_rule ?? "");
@@ -372,7 +372,7 @@ function renderZones(): void {
     li.setAttribute("aria-current", state.selected === id ? "true" : "false");
     li.innerHTML = `
       <div>
-        <h3>Zone ${c.rank} — ${c.agent} ${c.ability}</h3>
+        <h3>Zone ${c.rank} — ${displayName(c.agent)} ${displayName(c.ability)}</h3>
         <div class="nums">${ratio(k, n)} rounds${n >= 20 ? ` · ${fmtPct(k, n)} of eligible rounds` : " · sample below 20, counts only"}</div>
       </div>
       <button type="button" class="pin" ${c.gates.pinnable ? "" : "disabled"}>${c.gates.pinnable ? "Pin" : "Not pinnable"}</button>
@@ -417,7 +417,7 @@ function renderSummaryTable(rows: Cluster[], n: number): void {
     const k = c.k[state.filters!.phase] ?? 0;
     const tr = document.createElement("tr");
     tr.innerHTML = `<td>${c.rank} (${c.u.toFixed(2)}, ${c.v.toFixed(2)})</td>
-      <td>${c.agent} ${c.ability}</td>
+      <td>${displayName(c.agent)} ${displayName(c.ability)}</td>
       <td>${ratio(k, n)}</td>
       <td>${c.series}</td>
       <td>${c.stable ? "stable" : "unstable"}</td>
@@ -446,7 +446,7 @@ function renderEvidence(): void {
     <div class="evidence-grid">
       <div class="evidence-card">
         <h3>Statement</h3>
-        <p><b>${state.team!.team.name}</b> · ${f.map} · ${sideWord(f.side)} · ${c.agent} ${c.ability}</p>
+        <p><b>${state.team!.team.name}</b> · ${f.map} · ${sideWord(f.side)} · ${displayName(c.agent)} ${displayName(c.ability)}</p>
         <p><b>${ratio(k, n)}</b> eligible rounds ${n >= 20 ? `(${fmtPct(k, n)})` : "(sample below 20: counts only)"} · ${c.series} series</p>
       </div>
       <div class="evidence-card">
@@ -509,7 +509,7 @@ function pinStatement(c: Cluster): void {
 
 function statementText(c: Cluster, k: number, n: number): string {
   const share = n >= 20 ? ` (${fmtPct(k, n)})` : "";
-  return `${state.team!.team.name} cast ${c.agent} ${c.ability} from this zone in ${k} of ${n} eligible rounds${share}, ` +
+  return `${state.team!.team.name} cast ${displayName(c.agent)} ${displayName(c.ability)} from this zone in ${k} of ${n} eligible rounds${share}, ` +
     `confirmed in ${c.series} series, ${PHASE_LABEL[state.filters!.phase]}.`;
 }
 
@@ -676,7 +676,7 @@ function exportPdf(): void {
   const ctx: PdfContext = {
     title: "Cold Read — pre-match brief",
     subtitle:
-      `${state.team!.team.name} · ${f.map} · ${sideWord(f.side)} · ${f.agent} ${f.ability} · ${PHASE_LABEL[f.phase]}`,
+      `${state.team!.team.name} · ${f.map} · ${sideWord(f.side)} · ${displayName(f.agent)} ${displayName(f.ability)} · ${PHASE_LABEL[f.phase]}`,
     statements: items.map((b) => ({
       text: b.text,
       facts: `${b.k}/${b.n} eligible rounds · ${b.series} series · ${PHASE_LABEL[b.phase]} · ${b.map}, ${sideWord(b.side)}`,

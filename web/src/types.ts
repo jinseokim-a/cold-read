@@ -151,3 +151,11 @@ export function sideWord(side: string): string {
 export function pct(k: number, n: number): string {
   return n > 0 ? `${Math.round((k / n) * 100)}%` : "";
 }
+
+/** "vyse" -> "Vyse", "razorvine" -> "Razorvine", "arc-rose" -> "Arc-Rose". */
+export function displayName(value: string): string {
+  return value
+    .split("-")
+    .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : part))
+    .join("-");
+}
