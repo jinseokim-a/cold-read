@@ -4,17 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Cold Read — pre-match scouting desk</title>
-    <meta name="description" content="Repeated utility cast zones with evidence counts, for VALORANT coaching staff." />
-    <script type="module" crossorigin src="./assets/index-CHEWev6e.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-gOACeqwI.css">
+    <meta name="description" content="Repeated utility cast zones with round counts, for VALORANT coaching staff." />
+    <script type="module" crossorigin src="./assets/index-DZBx1rWE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cf5UWxVT.css">
   </head>
   <body>
+    <a class="skip" href="#lead">Skip to the selected statement</a>
     <header class="top">
       <div class="brand">
         <span class="mark" aria-hidden="true">CR</span>
         <div>
           <h1>Cold Read</h1>
-          <p class="sub">Pre-match scouting desk · cast zones with evidence</p>
+          <p class="sub">Pre-match scouting desk · where the opponent cast utility, with round counts</p>
         </div>
       </div>
       <div class="meta" id="meta"></div>
@@ -24,31 +25,43 @@
       <section class="filters" aria-labelledby="filters-title">
         <h2 id="filters-title">Filters</h2>
         <div class="filter-grid" id="filters"></div>
-        <div class="denominator" id="denominator" aria-live="polite"></div>
+        <div class="denominator" id="denominator"></div>
         <p class="hint" id="phase-hint"></p>
+        <p class="hint obs" id="obs-note"></p>
+      </section>
+
+      <section class="lead" id="lead" aria-labelledby="lead-title" tabindex="-1">
+        <h2 id="lead-title" class="kicker">Selected statement</h2>
+        <div id="lead-body"><p class="hint">Loading scouting data.</p></div>
       </section>
 
       <section class="atlas" aria-labelledby="atlas-title">
         <div class="atlas-head">
           <h2 id="atlas-title">Utility Atlas</h2>
           <div class="atlas-tools">
-            <label class="toggle"><input type="checkbox" id="show-silhouette" checked /> map silhouette</label>
-            <label class="toggle"><input type="checkbox" id="show-labels" checked /> zone labels</label>
+            <label class="toggle"><input type="checkbox" id="show-silhouette" checked /> Map silhouette</label>
+            <label class="toggle"><input type="checkbox" id="show-labels" checked /> Round counts on map</label>
           </div>
         </div>
         <p class="caption" id="atlas-caption"></p>
         <div class="canvas-wrap">
           <canvas id="atlas-canvas" width="720" height="720" role="img"
-                  aria-label="Map of cast zones. The table below lists the same zones with counts."></canvas>
-          <div class="legend" id="legend"></div>
+                  aria-label="Map of cast zones for the current filters. The zone summary table below lists the same zones and counts."></canvas>
         </div>
+        <ul class="legend" aria-label="Map legend">
+          <li><span class="key key-fill" aria-hidden="true"></span> Circle: a cast zone, numbered by rank. Larger circle, more rounds (k).</li>
+          <li><span class="key key-sel" aria-hidden="true"></span> White ring: the selected zone.</li>
+          <li><span class="key key-hatch" aria-hidden="true"></span> Hatched, marked “n&lt;20”: fewer than 20 eligible rounds, counts only.</li>
+          <li><span class="key key-dash" aria-hidden="true"></span> Dashed, marked “no cast”: no cast in this zone during the chosen phase.</li>
+        </ul>
         <details class="summary">
           <summary>Zone summary table (same data as the map)</summary>
           <table id="summary-table">
-            <caption>Zones for the current filters, with round counts and gates</caption>
+            <caption id="summary-caption">Zones for the current filters</caption>
             <thead>
-              <tr><th scope="col">Zone</th><th scope="col">Agent · ability</th><th scope="col">k/n</th>
-                  <th scope="col">Series</th><th scope="col">Stability</th><th scope="col">Pinnable</th></tr>
+              <tr><th scope="col">Zone</th><th scope="col">Centre (u, v)</th><th scope="col">Rounds k/n</th>
+                  <th scope="col">Share</th><th scope="col">Series</th><th scope="col">Stability</th>
+                  <th scope="col">Brief</th></tr>
             </thead>
             <tbody></tbody>
           </table>
@@ -57,9 +70,9 @@
 
       <section class="zones" aria-labelledby="zones-title">
         <h2 id="zones-title">Zones</h2>
-        <p class="caption">A zone is a cluster of cast positions (400 cm radius) by the same team, map,
-          side, agent and ability. k counts distinct rounds; n counts eligible rounds where that agent
-          was in the composition and the phase was observable.</p>
+        <p class="caption">A zone groups cast positions within 400 cm, for one team, map, side, agent and
+          ability. k counts distinct rounds with a cast in the zone; n counts eligible rounds with that agent
+          in the composition and the phase observable.</p>
         <ol class="zone-list" id="zone-list"></ol>
         <div class="empty" id="zones-empty" hidden></div>
       </section>
@@ -73,28 +86,31 @@
 
       <section class="brief" aria-labelledby="brief-title">
         <div class="brief-head">
-          <h2 id="brief-title">Brief</h2>
+          <h2 id="brief-title" tabindex="-1">Brief</h2>
           <div class="brief-actions">
-            <label class="role-filter">Role
-              <select id="role-filter"><option value="all">all</option></select>
+            <label class="role-filter">Show role
+              <select id="role-filter"></select>
             </label>
-            <button id="export-pdf" type="button">Export PDF</button>
-            <button id="copy-link" type="button" class="ghost">Copy link</button>
-            <button id="clear-brief" type="button" class="ghost">Clear</button>
+            <button id="export-pdf" type="button">Export one-page PDF</button>
+            <button id="copy-link" type="button" class="ghost">Copy link to this view</button>
+            <button id="clear-brief" type="button" class="ghost">Clear brief</button>
           </div>
         </div>
-        <p class="caption">Only statements that pass every gate can be pinned. Each line keeps its k/n,
-          series count, phase and the method/data version it came from.</p>
+        <p class="caption">Only zones that pass every gate can be pinned. Each statement keeps its k/n,
+          series count, phase and data version. The PDF holds the statements shown for the selected role.</p>
+        <p class="fit" id="brief-fit"></p>
         <ol class="brief-list" id="brief-list"></ol>
-        <div class="empty" id="brief-empty">No statements pinned yet. Pick a zone and press “Pin”.</div>
-        <p class="status" id="status" role="status" aria-live="polite"></p>
-        <noscript><p>This tool needs JavaScript. The CSV export of the zone table is available from the CLI.</p></noscript>
+        <div class="empty" id="brief-empty">No statements pinned yet. Select a zone and press “Pin to brief”.</div>
+        <noscript><p>This tool needs JavaScript.</p></noscript>
       </section>
     </main>
 
+    <p class="status sr-status" id="status" role="status" aria-live="polite"></p>
+
     <footer class="foot">
-      <p>Cast positions only — the data does not record where a device or projectile lands. Operators
-        possession, landing inference and win-rate claims are out of scope for this release.</p>
+      <p>Cast positions only. The data records where the player stood when casting, not where the
+        utility ended up. Operator possession, landing positions and win-rate claims are out of scope for
+        this release.</p>
       <p id="foot-meta"></p>
     </footer>
 
